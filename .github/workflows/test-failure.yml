@@ -1,0 +1,27 @@
+name: CI Failure Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  intentional-failure:
+    name: Intentional failure for CI/CD diagnosis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print test information
+        run: |
+          echo "Starting CI failure test"
+          echo "This workflow is designed to fail for testing purposes."
+
+      - name: Generate intentional error
+        run: |
+          echo "ERROR: Simulated application test failure"
+          echo "Root cause: This step exits with a non-zero status intentionally."
+          exit 1
